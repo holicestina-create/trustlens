@@ -2775,12 +2775,15 @@ Also identify up to 4 specific visual annotations/concerns (if any) with approxi
       }
 
       const data = await response.json();
-      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (!rawText) {
-        throw new Error('Empty response received from visual analysis service.');
-      }
+const rawText =
+  data?.candidates?.[0]?.content?.parts?.[0]?.text ??
+  (typeof data === "string" ? data : JSON.stringify(data));
 
-      const parsed = JSON.parse(rawText);
+if (!rawText) {
+  throw new Error('Empty response received from visual analysis service.');
+}
+
+const parsed = typeof rawText === "string" ? JSON.parse(rawText) : rawText;
       setAssessmentResult(parsed);
       setSelectedConcernIdx(0);
       setUploadProgress(100);
