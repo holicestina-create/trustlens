@@ -2756,7 +2756,7 @@ Also identify up to 4 specific visual annotations/concerns (if any) with approxi
       let response;
       let delay = 1000;
       for (let attempt = 0; attempt < 3; attempt++) {
-        response = await fetch(apiUrl, {
+        response = await fetch(apiUrl || "https://trustlens-visual-checker.holicestina.workers.dev", {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
